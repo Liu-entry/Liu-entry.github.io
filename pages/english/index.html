@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English &amp; Languages | Entry's Knowledge Hub</title>
+<style>
+:root{--blue:#2457A6;--navy:#142D59;--yellow:#FFD52A;--red:#F04E37;--teal:#24A89A;--purple:#A58AD8;--cream:#F6EEDC;--ink:#202B40;--white:#fffdf7;--line:#e8dfce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}
+a{text-decoration:none;color:inherit}
+.sidebar{width:260px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;padding:28px 20px;overflow-y:auto;z-index:10}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.5px;line-height:1.35}
+.brand span{color:var(--yellow)}
+.brand small{display:block;font-size:10px;color:#b9c9e3;letter-spacing:2px;margin-top:7px}
+.side-label{margin:38px 0 12px;font-size:10px;color:#a9bddb;letter-spacing:2px;font-weight:bold}
+.nav-link{display:block;padding:12px 13px;border-radius:9px;margin:5px 0;font-size:13px;color:#dbe5f4}
+.nav-link:hover,.nav-link.active{background:var(--red);color:white}
+.subnav{border-left:1px solid #597196;margin:8px 0 8px 13px;padding-left:12px}
+.subnav a{display:block;color:#c5d2e5;font-size:12px;padding:8px;border-radius:6px}
+.subnav a:hover{color:var(--yellow)}
+.side-note{margin-top:45px;padding:15px;border:1px solid #496184;border-radius:12px;font-size:11px;line-height:1.8;color:#c7d4e7}
+.main{margin-left:260px;padding:35px 5vw 65px;max-width:1500px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#657087;margin-bottom:28px}
+.topbar a{font-weight:bold;color:var(--blue)}
+.hero{position:relative;overflow:hidden;min-height:300px;border-radius:20px;background:var(--blue);color:white;padding:50px 45px}
+.hero-kicker{font-size:11px;letter-spacing:3px;font-weight:bold;color:var(--yellow)}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.05;letter-spacing:-2px;margin:24px 0 14px}
+.hero p{font-size:15px;line-height:1.8;max-width:540px;color:#dce7fa;margin:0}
+.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:210px;height:210px}
+.circle{position:absolute;width:180px;height:180px;border-radius:50%;background:var(--yellow);right:0;top:0}
+.circle:after{content:"";position:absolute;width:88px;height:88px;border-radius:50%;background:var(--red);left:46px;top:46px}
+.square{position:absolute;width:70px;height:70px;background:var(--teal);bottom:0;left:0;transform:rotate(17deg)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:45px 0 20px;gap:15px}
+.section-head h2{font-size:25px;margin:0;letter-spacing:-1px}
+.section-head span{font-size:11px;color:#7b7d83;letter-spacing:1px}
+.intro{background:var(--white);padding:24px 27px;border-radius:14px;border-left:6px solid var(--yellow);line-height:1.9;font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:15px;padding:24px;display:flex;flex-direction:column;min-height:210px;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #142d5918}
+.card.primary{border-top-color:var(--red)}
+.card .kicker{font-size:11px;font-weight:bold;letter-spacing:2px;color:#7a7f8c}
+.card h3{font-size:21px;margin:16px 0 8px;letter-spacing:-.5px}
+.card p{font-size:12.5px;line-height:1.8;color:#687184;margin:0 0 18px}
+.card a{margin-top:auto;font-size:12px;font-weight:bold;color:var(--blue)}
+.card a:hover{color:var(--red)}
+.card.soon{opacity:.62}
+.footer{margin-top:55px;padding-top:18px;border-top:1px solid #ddd3c1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#85827a;font-size:10px}
+.mobile-menu{display:none;border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:7px;cursor:pointer}
+@media(max-width:700px){
+  .sidebar{transform:translateX(-100%);transition:.25s;width:270px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:20px 17px 45px}
+  .mobile-menu{display:block}
+  .topbar>span{display:none}
+  .hero{padding:38px 25px;min-height:280px}
+  .hero h1{font-size:40px}
+  .hero-art{right:-60px;opacity:.3}
+  .grid{grid-template-columns:1fr}
+  .section-head{align-items:start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">ENTRY'S <span>KNOWLEDGE</span> HUB<small>THINK · EXPLORE · CREATE</small></div>
+  <div class="side-label">LEARNING SPACE</div>
+  <a class="nav-link" href="../../index.html">⌂ &nbsp; Main Website</a>
+  <a class="nav-link active" href="index.html">✳ &nbsp; English & Languages</a>
+  <div class="side-label">COURSE DIRECTORY</div>
+  <a class="nav-link active" href="cet6-writing/index.html">CET-6 Writing Knowledge Base</a>
+  <div class="subnav">
+    <a href="cet6-writing/index.html">Nine Topics · Overview</a>
+    <a href="cet6-writing/reader.html?doc=01-personal-growth-and-self-improvement.md">01 &nbsp; Personal Growth</a>
+    <a href="cet6-writing/reader.html?doc=09-health-and-lifestyle.md">09 &nbsp; Health & Lifestyle</a>
+    <a href="cet6/index.html">CET-6 Course Page</a>
+  </div>
+  <div class="side-note">Language is not only a tool for communication, but also a way to understand the world.<br><br>学习语言，拓展思想的边界。</div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button>
+    <span>ENGLISH &amp; LANGUAGES</span>
+    <a href="../../index.html">BACK TO HOME ↗</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-kicker">LEARNING SPACE · LANGUAGE &amp; LITERATURE</div>
+    <h1>English<br>&amp; Languages.</h1>
+    <p>Reading, writing, exams and vocabulary — a growing collection of structured notes and original learning materials.</p>
+    <div class="hero-art"><div class="circle"></div><div class="square"></div></div>
+  </section>
+
+  <div class="section-head"><h2>Learning Collections</h2><span>ENTRY'S KNOWLEDGE HUB</span></div>
+  <p class="intro">这里汇集英语学习与考试相关的长期专栏。当前已上线 CET-6 Writing Knowledge Base，收录九个六级写作专题及配套真题范文，全部支持在线阅读与 Markdown 原文查阅。</p>
+
+  <div class="section-head"><h2>Available Sections</h2><span>UPDATED 2026</span></div>
+  <div class="grid">
+    <article class="card primary">
+      <div class="kicker">FEATURED · WRITING</div>
+      <h3>CET-6 Writing Knowledge Base</h3>
+      <p>九个大学英语六级写作专题：核心词汇、论证体系、素材库、高频句型与真题范文。支持网页在线阅读。</p>
+      <a href="cet6-writing/index.html">进入知识库 ↗</a>
+    </article>
+    <article class="card">
+      <div class="kicker">COURSE · CET-6</div>
+      <h3>CET-6 Course Page</h3>
+      <p>此前发布的大学英语六级课程入门页面，作为写作知识库的补充入口。</p>
+      <a href="cet6/index.html">查看课程页 ↗</a>
+    </article>
+    <article class="card soon">
+      <div class="kicker">PLANNED · EXAMS</div>
+      <h3>IELTS / Postgraduate English</h3>
+      <p>雅思与考研英语栏目正在整理中，后续将陆续上线。</p>
+      <span style="margin-top:auto;font-size:12px;color:#8a8f9b">Coming soon</span>
+    </article>
+    <article class="card soon">
+      <div class="kicker">PLANNED · READING</div>
+      <h3>Reading &amp; Vocabulary</h3>
+      <p>英文精读、阅读笔记与词汇表达专栏正在整理中。</p>
+      <span style="margin-top:auto;font-size:12px;color:#8a8f9b">Coming soon</span>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <span>ENTRY'S KNOWLEDGE HUB</span>
+    <span>ENGLISH &amp; LANGUAGES</span>
+    <span>THINK · EXPLORE · CREATE</span>
+  </footer>
+</main>
+</body>
+</html>

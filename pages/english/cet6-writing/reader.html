@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading · CET-6 Writing Knowledge Base</title>
+<style>
+:root{
+  --blue:#2457A6;--navy:#142D59;--yellow:#FFD52A;--red:#F04E37;
+  --orange:#F28A36;--teal:#24A89A;--purple:#A58AD8;--cream:#F6EEDC;
+  --ink:#202B40;--white:#fffdf7;--line:#e8dfce;--muted:#6b7386;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}
+a{text-decoration:none;color:inherit}
+.sidebar{
+  width:260px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;
+  padding:28px 20px;overflow-y:auto;z-index:20;
+}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.5px;line-height:1.35}
+.brand span{color:var(--yellow)}
+.brand small{display:block;font-size:10px;color:#b9c9e3;letter-spacing:2px;margin-top:7px}
+.side-label{margin:35px 0 12px;font-size:10px;color:#a9bddb;letter-spacing:2px;font-weight:bold}
+.nav-link{display:block;padding:11px 13px;border-radius:9px;margin:5px 0;font-size:13px;color:#dbe5f4}
+.nav-link:hover{background:#20477f;color:white}
+.nav-link.back{background:var(--red);color:white;font-weight:bold}
+.nav-link.back:hover{background:#d9442f}
+.topic-link{display:block;font-size:12px;color:#c5d2e5;padding:8px 9px;border-radius:6px;line-height:1.45}
+.topic-link:hover,.topic-link.active{background:#20477f;color:var(--yellow)}
+.topic-link small{display:block;font-size:10px;color:#94aac7;margin-top:2px}
+.side-note{margin-top:40px;padding:14px;border:1px solid #496184;border-radius:12px;font-size:11px;line-height:1.8;color:#c7d4e7}
+.main{margin-left:260px;padding:22px 4vw 60px;max-width:1500px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:12px;color:#657087;margin-bottom:20px}
+.topbar a{font-weight:bold;color:var(--blue)}
+.mobile-menu{display:none;border:0;background:var(--navy);color:white;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12px}
+.reader-shell{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+.doc-head{background:var(--navy);color:white;border-radius:16px;padding:26px 30px;margin-bottom:20px}
+.doc-kicker{font-size:10px;letter-spacing:2.5px;color:var(--yellow);font-weight:bold}
+.doc-head h1{font-size:clamp(22px,2.7vw,34px);line-height:1.25;margin:12px 0 8px;letter-spacing:-.8px}
+.doc-head p{margin:0;font-size:13px;color:#c8d7ee;line-height:1.7}
+.doc-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{font-size:11px;padding:6px 11px;border-radius:20px;background:#20477f;color:#dbe7fa}
+.pill.raw{background:var(--yellow);color:#3a2b00;font-weight:bold}
+.doc-body{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px 38px;line-height:1.95;font-size:14px;overflow-wrap:anywhere}
+.doc-body h1,.doc-body h2,.doc-body h3,.doc-body h4{line-height:1.45;scroll-margin-top:20px}
+.doc-body h1{font-size:26px;margin:34px 0 14px;padding-bottom:10px;border-bottom:3px solid var(--red)}
+.doc-body h1:first-child{margin-top:0}
+.doc-body h2{font-size:21px;margin:32px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--yellow)}
+.doc-body h3{font-size:17px;margin:26px 0 10px;color:var(--navy)}
+.doc-body h4{font-size:15px;margin:20px 0 8px;color:var(--blue)}
+.doc-body p{margin:12px 0}
+.doc-body strong{color:var(--navy)}
+.doc-body ul,.doc-body ol{padding-left:24px;margin:12px 0}
+.doc-body li{margin:6px 0}
+.doc-body blockquote{margin:18px 0;padding:12px 18px;background:#f3ecdb;border-left:5px solid var(--teal);border-radius:0 10px 10px 0;color:#4a5364}
+.doc-body blockquote p{margin:6px 0}
+.doc-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.table-wrap{width:100%;overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+.doc-body table{border-collapse:collapse;min-width:100%;font-size:13px;background:white}
+.doc-body th,.doc-body td{border:1px solid #ded4c0;padding:9px 12px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--navy);color:white;font-weight:bold;white-space:nowrap}
+.doc-body tr:nth-child(even) td{background:#faf6ec}
+.doc-body code{background:#f0e9d8;padding:2px 5px;border-radius:4px;font-size:12px}
+.doc-body pre{background:var(--navy);color:#eaf1fb;padding:16px;border-radius:10px;overflow-x:auto}
+.doc-body pre code{background:none;color:inherit;padding:0}
+.doc-body a{color:var(--blue);text-decoration:underline}
+.toc{position:sticky;top:22px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 44px);overflow:auto}
+.toc h3{font-size:11px;letter-spacing:2px;color:#8a8f9b;margin:0 0 12px}
+.toc a{display:block;font-size:11.5px;line-height:1.5;color:#5c6475;padding:6px 0;border-bottom:1px solid #f0e9da}
+.toc a:hover{color:var(--red)}
+.toc a.lvl-3{padding-left:12px;color:#7a8290}
+.toc a.lvl-4{padding-left:24px;color:#969ba6}
+.toc-empty{font-size:11px;color:#9a9a9a;line-height:1.6}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pager a{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:15px 18px;font-size:12px;line-height:1.6}
+.pager a:hover{border-left-color:var(--red);transform:translateY(-2px)}
+.pager a.next{text-align:right;border-left:1px solid var(--line);border-right:5px solid var(--purple)}
+.pager strong{display:block;font-size:13px;color:var(--navy);margin-bottom:3px}
+.loading{background:var(--white);border-radius:14px;padding:40px;text-align:center;color:var(--muted);font-size:14px}
+.footer{margin-top:45px;padding-top:16px;border-top:1px solid #ddd3c1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#85827a;font-size:10px}
+@media(max-width:1050px){.reader-shell{grid-template-columns:1fr}.toc{display:none}}
+@media(max-width:700px){
+  .sidebar{transform:translateX(-100%);transition:.25s;width:270px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:18px 15px 40px}
+  .mobile-menu{display:block}
+  .topbar>span{display:none}
+  .doc-head{padding:22px 20px}
+  .doc-body{padding:22px 18px;font-size:13.5px;line-height:1.85}
+  .doc-body h1{font-size:22px}
+  .doc-body h2{font-size:18px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left;border-right:0;border-left:5px solid var(--purple)}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">ENTRY'S <span>KNOWLEDGE</span> HUB<small>THINK · EXPLORE · CREATE</small></div>
+  <div class="side-label">NAVIGATION</div>
+  <a class="nav-link back" href="index.html">← CET-6 WRITING KB</a>
+  <a class="nav-link" href="../index.html">✳ &nbsp; English & Languages</a>
+  <a class="nav-link" href="../../../index.html">⌂ &nbsp; Main Website</a>
+  <div class="side-label">NINE TOPICS</div>
+  <nav id="sideTopics"></nav>
+  <div class="side-note">Language is not only a tool for communication, but also a way to understand the world.<br><br>学习语言，拓展思想的边界。</div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button>
+    <span>ENGLISH & LANGUAGES / CET-6 WRITING / READER</span>
+    <a href="index.html">BACK TO KNOWLEDGE BASE ↗</a>
+  </div>
+
+  <header class="doc-head">
+    <div class="doc-kicker">ENGLISH LEARNING · WRITING SERIES</div>
+    <h1 id="docTitle">Loading…</h1>
+    <p id="docDesc"></p>
+    <div class="doc-meta">
+      <span class="pill" id="docGroup">TOPIC</span>
+      <span class="pill">Markdown source preserved</span>
+      <a class="pill raw" id="rawLink" href="#" target="_blank" rel="noopener">VIEW RAW .MD ↗</a>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <div>
+      <div class="loading" id="loading">Loading document…</div>
+      <article class="doc-body" id="content" style="display:none"></article>
+      <div class="pager" id="pager"></div>
+    </div>
+    <aside class="toc" id="toc"><h3>ON THIS PAGE</h3><div id="tocList" class="toc-empty">Loading…</div></aside>
+  </div>
+
+  <footer class="footer">
+    <span>ENTRY'S KNOWLEDGE HUB</span>
+    <span>ENGLISH & LANGUAGES · CET-6 WRITING</span>
+    <span>THINK · EXPLORE · CREATE</span>
+  </footer>
+</main>
+
+<script src="assets/js/marked.min.js"></script>
+<script>
+const DOCS = [
+  {f:"01-personal-growth-and-self-improvement.md", t:"Topic 01 · Personal Growth and Self-improvement", d:"个人成长与自我提升：核心词汇、五条万能逻辑链、高频表达与句型", g:"TOPIC 01 · 专题主文件"},
+  {f:"01-personal-growth-exam-essays.md", t:"Topic 01 · 历年真题训练专题", d:"个人成长类近六年真题分类汇总与高质量范文", g:"TOPIC 01 · 真题配套"},
+  {f:"02-education-and-learning.md", t:"Topic 02 · Education and Learning", d:"教育与学习：专题定位、论证体系、素材库与句型", g:"TOPIC 02 · 专题主文件"},
+  {f:"02-education-exam-essays.md", t:"Topic 02 · 教育与学习类真题及范文", d:"教育与学习类真题及对应范文汇编", g:"TOPIC 02 · 真题配套"},
+  {f:"03-technology-and-digital-society.md", t:"Topic 03 · Technology and Digital Society", d:"科技与数字社会：数字素养、信息获取与技术适应", g:"TOPIC 03 · 专题主文件"},
+  {f:"03-technology-exam-essays.md", t:"Topic 03 · Technology and Digital Society 范文", d:"科技与数字社会真题范围分类及范文", g:"TOPIC 03 · 真题配套"},
+  {f:"04-interpersonal-relationships-and-social-interaction.md", t:"Topic 04 · Interpersonal Relationships and Social Interaction", d:"人际关系与社会交往：沟通、信任、合作与冲突解决", g:"TOPIC 04 · 专题主文件"},
+  {f:"04-interpersonal-exam-essays.md", t:"Topic 04 · Interpersonal Relationships 真题与范文", d:"人际关系类六道真题与高质量范文", g:"TOPIC 04 · 真题配套"},
+  {f:"05-social-responsibility-and-moral-values.md", t:"Topic 05 · Social Responsibility and Moral Values", d:"社会责任与道德价值：责任、品德与社会贡献", g:"TOPIC 05 · 专题主文件"},
+  {f:"05-social-responsibility-exam-essays.md", t:"Topic 05 · 社会责任与道德价值真题及范文", d:"近六年社会责任相关真题及高质量范文", g:"TOPIC 05 · 真题配套"},
+  {f:"06-environmental-protection-and-sustainable-development.md", t:"Topic 06 · Environmental Protection and Sustainable Development", d:"环境保护与可持续发展：绿色生活、生态保护与发展方式", g:"TOPIC 06 · 专题主文件"},
+  {f:"06-environmental-protection-exam-essays.md", t:"Topic 06 · Environmental Protection 范文", d:"环境保护类六级真题及范文", g:"TOPIC 06 · 真题配套"},
+  {f:"07-youth-development-and-social-phenomena.md", t:"Topic 07 · Youth Development and Social Phenomena", d:"青年发展与社会现象：高频词汇库与论证方法", g:"TOPIC 07 · 专题主文件"},
+  {f:"08-culture-and-cultural-heritage.md", t:"Topic 08 · Culture and Cultural Heritage", d:"文化与文化传承：传统文化、文化遗产与文化自信", g:"TOPIC 08 · 专题主文件"},
+  {f:"09-health-and-lifestyle.md", t:"Topic 09 · Health and Lifestyle", d:"健康与生活方式：身体健康、心理健康与现代生活习惯", g:"TOPIC 09 · 专题主文件"}
+];
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const requested = params.get("doc") || DOCS[0].f;
+let idx = DOCS.findIndex(d => d.f === requested);
+if (idx < 0) idx = 0;
+const doc = DOCS[idx];
+
+function slug(i){ return "sec-" + i; }
+
+$("docTitle").textContent = doc.t;
+$("docDesc").textContent = doc.d;
+$("docGroup").textContent = doc.g;
+$("rawLink").href = "topics/" + encodeURIComponent(doc.f);
+
+const side = $("sideTopics");
+DOCS.forEach((d, i) => {
+  const a = document.createElement("a");
+  a.className = "topic-link" + (i === idx ? " active" : "");
+  a.href = "reader.html?doc=" + encodeURIComponent(d.f);
+  a.innerHTML = (i + 1 < 10 ? "0" : "") + (i + 1) + " &nbsp; " + d.t.split(" · ")[1] +
+                "<small>" + (d.g.indexOf("配套") >= 0 ? "真题配套" : "专题主文件") + "</small>";
+  side.appendChild(a);
+});
+
+const pager = $("pager");
+if (idx > 0) {
+  const p = DOCS[idx - 1];
+  pager.insertAdjacentHTML("beforeend", '<a href="reader.html?doc=' + encodeURIComponent(p.f) + '"><strong>← PREVIOUS</strong>' + p.t + '</a>');
+}
+if (idx < DOCS.length - 1) {
+  const n = DOCS[idx + 1];
+  pager.insertAdjacentHTML("beforeend", '<a class="next" href="reader.html?doc=' + encodeURIComponent(n.f) + '"><strong>NEXT →</strong>' + n.t + '</a>');
+}
+
+marked.setOptions({ gfm: true, breaks: false });
+
+fetch("topics/" + encodeURIComponent(doc.f))
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+  .then(md => {
+    const body = $("content");
+    body.innerHTML = marked.parse(md);
+
+    body.querySelectorAll("table").forEach(t => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      t.parentNode.insertBefore(wrap, t);
+      wrap.appendChild(t);
+    });
+    body.querySelectorAll("a").forEach(a => {
+      if (a.getAttribute("href") && !/^(https?:|#|mailto:)/.test(a.getAttribute("href"))) a.target = "_blank";
+    });
+
+    const toc = $("tocList");
+    const heads = Array.from(body.querySelectorAll("h2, h3, h4"));
+    if (!heads.length) {
+      toc.className = "toc-empty";
+      toc.textContent = "本篇无小节标题。";
+    } else {
+      toc.className = "";
+      toc.innerHTML = "";
+      heads.forEach((h, i) => {
+        h.id = slug(i);
+        const a = document.createElement("a");
+        a.className = "lvl-" + h.tagName.substring(1);
+        a.href = "#" + slug(i);
+        a.textContent = h.textContent.trim().replace(/\*/g, "").slice(0, 46);
+        toc.appendChild(a);
+      });
+    }
+
+    $("loading").style.display = "none";
+    body.style.display = "block";
+    document.title = doc.t + " | CET-6 Writing KB";
+  })
+  .catch(err => {
+    $("loading").innerHTML = '文档加载失败：' + err.message +
+      '<br><br>请直接查看 <a href="topics/' + encodeURIComponent(doc.f) + '" target="_blank">Markdown 原文</a>。';
+  });
+</script>
+</body>
+</html>

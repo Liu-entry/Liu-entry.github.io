@@ -3,411 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CET-6 Writing | English & Languages</title>
+<title>CET-6 Writing Knowledge Base | English & Languages</title>
 <style>
 :root {
-  --blue:#2457A6;
-  --navy:#142D59;
-  --yellow:#FFD52A;
-  --red:#F04E37;
-  --orange:#F28A36;
-  --teal:#24A89A;
-  --purple:#A58AD8;
-  --cream:#F6EEDC;
-  --ink:#202B40;
-  --white:#fffdf7;
+  --blue:#2457A6;--navy:#142D59;--yellow:#FFD52A;--red:#F04E37;
+  --orange:#F28A36;--teal:#24A89A;--purple:#A58AD8;--cream:#F6EEDC;
+  --ink:#202B40;--white:#fffdf7;--line:#e8dfce;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Arial,"Microsoft YaHei",sans-serif;
-}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}
 a{text-decoration:none;color:inherit}
-.layout{min-height:100vh}
-.sidebar{
-  width:260px;
-  background:var(--navy);
-  color:white;
-  position:fixed;
-  inset:0 auto 0 0;
-  padding:28px 20px;
-  overflow-y:auto;
-  z-index:10;
-}
-.brand{
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:-.5px;
-  line-height:1.35;
-}
+.sidebar{width:260px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;padding:28px 20px;overflow-y:auto;z-index:10}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.5px;line-height:1.35}
 .brand span{color:var(--yellow)}
-.brand small{
-  display:block;
-  font-size:10px;
-  color:#b9c9e3;
-  letter-spacing:2px;
-  margin-top:7px;
-}
-.side-label{
-  margin:42px 0 13px;
-  font-size:10px;
-  color:#a9bddb;
-  letter-spacing:2px;
-  font-weight:bold;
-}
-.nav-link{
-  display:block;
-  padding:12px 13px;
-  border-radius:9px;
-  margin:5px 0;
-  font-size:13px;
-  color:#dbe5f4;
-}
-.nav-link:hover,.nav-link.active{
-  background:var(--red);
-  color:white;
-}
-.subnav{
-  border-left:1px solid #597196;
-  margin:8px 0 8px 13px;
-  padding-left:12px;
-}
-.subnav a{
-  display:block;
-  color:#c5d2e5;
-  font-size:12px;
-  padding:9px 8px;
-  border-radius:6px;
-}
+.brand small{display:block;font-size:10px;color:#b9c9e3;letter-spacing:2px;margin-top:7px}
+.side-label{margin:35px 0 12px;font-size:10px;color:#a9bddb;letter-spacing:2px;font-weight:bold}
+.nav-link{display:block;padding:11px 13px;border-radius:9px;margin:5px 0;font-size:13px;color:#dbe5f4}
+.nav-link:hover,.nav-link.active{background:var(--red);color:white}
+.subnav{border-left:1px solid #597196;margin:8px 0 8px 13px;padding-left:12px}
+.subnav a{display:block;color:#c5d2e5;font-size:12px;padding:7px 8px;border-radius:6px;line-height:1.4}
 .subnav a:hover{color:var(--yellow)}
-.side-note{
-  margin-top:55px;
-  padding:15px;
-  border:1px solid #496184;
-  border-radius:12px;
-  font-size:11px;
-  line-height:1.8;
-  color:#c7d4e7;
-}
-.main{
-  margin-left:260px;
-  padding:35px 5vw 65px;
-  max-width:1500px;
-}
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:12px;
-  color:#657087;
-  margin-bottom:28px;
-}
+.side-note{margin-top:38px;padding:15px;border:1px solid #496184;border-radius:12px;font-size:11px;line-height:1.8;color:#c7d4e7}
+.main{margin-left:260px;padding:35px 5vw 65px;max-width:1500px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#657087;margin-bottom:28px}
 .topbar a{font-weight:bold;color:var(--blue)}
-.hero{
-  position:relative;
-  overflow:hidden;
-  min-height:320px;
-  border-radius:20px;
-  background:var(--red);
-  color:white;
-  padding:55px 48px;
-}
-.hero-kicker{
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:bold;
-  color:#ffe6a0;
-}
-.hero h1{
-  font-size:clamp(38px,5vw,66px);
-  line-height:1;
-  letter-spacing:-3px;
-  margin:25px 0 15px;
-  max-width:650px;
-}
-.hero p{
-  font-size:15px;
-  line-height:1.8;
-  max-width:520px;
-  color:#fff1e8;
-}
-.hero-art{
-  position:absolute;
-  right:7%;
-  top:50%;
-  transform:translateY(-50%);
-  width:230px;
-  height:230px;
-}
-.circle{
-  position:absolute;
-  width:190px;
-  height:190px;
-  border-radius:50%;
-  background:var(--yellow);
-  right:0;
-  top:0;
-}
-.circle:after{
-  content:"";
-  position:absolute;
-  width:95px;
-  height:95px;
-  border-radius:50%;
-  background:var(--blue);
-  left:48px;
-  top:48px;
-}
-.square{
-  position:absolute;
-  width:75px;
-  height:75px;
-  background:var(--teal);
-  bottom:0;
-  left:0;
-  transform:rotate(-17deg);
-}
-.section-head{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  margin:45px 0 20px;
-  gap:15px;
-}
-.section-head h2{
-  font-size:25px;
-  margin:0;
-  letter-spacing:-1px;
-}
-.section-head span{
-  font-size:11px;
-  color:#7b7d83;
-  letter-spacing:1px;
-}
-.intro{
-  background:var(--white);
-  padding:24px 27px;
-  border-radius:14px;
-  border-left:6px solid var(--yellow);
-  line-height:1.9;
-  font-size:14px;
-}
-.course-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-.course{
-  background:var(--white);
-  border-radius:15px;
-  padding:22px;
-  min-height:245px;
-  display:flex;
-  flex-direction:column;
-  border:1px solid #e8dfce;
-  transition:.2s;
-}
-.course:hover{
-  transform:translateY(-5px);
-  box-shadow:0 12px 28px #142d5918;
-}
-.course-number{
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-.course h3{
-  font-size:20px;
-  margin:27px 0 9px;
-}
-.course p{
-  font-size:12px;
-  line-height:1.8;
-  color:#687184;
-  margin:0 0 20px;
-}
-.course a{
-  margin-top:auto;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font-size:12px;
-  font-weight:bold;
-}
-.course a:hover{gap:14px}
-.c1{border-top:5px solid var(--yellow)}
-.c2{border-top:5px solid var(--teal)}
-.c3{border-top:5px solid var(--purple)}
-.c1 .course-number{color:#c18b00}
-.c2 .course-number{color:var(--teal)}
-.c3 .course-number{color:#8060b4}
-.learning-box{
-  margin-top:35px;
-  background:var(--blue);
-  color:white;
-  border-radius:16px;
-  padding:27px 30px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-.learning-box h3{margin:0 0 8px;font-size:20px}
-.learning-box p{
-  margin:0;
-  color:#dce7fa;
-  font-size:12px;
-  line-height:1.8;
-}
-.learning-symbol{
-  font-size:45px;
-  color:var(--yellow);
-}
-.footer{
-  margin-top:55px;
-  padding-top:18px;
-  border-top:1px solid #ddd3c1;
-  display:flex;
-  justify-content:space-between;
-  color:#85827a;
-  font-size:10px;
-}
-.mobile-menu{
-  display:none;
-  border:0;
-  background:var(--navy);
-  color:white;
-  padding:10px 14px;
-  border-radius:7px;
-  cursor:pointer;
-}
-@media(max-width:1000px){
-  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-art{opacity:.55;right:2%}
-}
+.hero{position:relative;overflow:hidden;min-height:320px;border-radius:20px;background:var(--red);color:white;padding:55px 48px}
+.hero-kicker{font-size:11px;letter-spacing:3px;font-weight:bold;color:#ffe6a0}
+.hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.05;letter-spacing:-2px;margin:25px 0 15px;max-width:720px}
+.hero p{font-size:15px;line-height:1.8;max-width:560px;color:#fff1e8;margin:0}
+.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:230px;height:230px}
+.circle{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--yellow);right:0;top:0}
+.circle:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;background:var(--blue);left:48px;top:48px}
+.square{position:absolute;width:75px;height:75px;background:var(--teal);bottom:0;left:0;transform:rotate(-17deg)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:45px 0 20px;gap:15px}
+.section-head h2{font-size:25px;margin:0;letter-spacing:-1px}
+.section-head span{font-size:11px;color:#7b7d83;letter-spacing:1px;text-align:right}
+.intro{background:var(--white);padding:24px 27px;border-radius:14px;border-left:6px solid var(--yellow);line-height:1.9;font-size:14px}
+.intro p{margin:0 0 8px}.intro p:last-child{margin-bottom:0}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.course{background:var(--white);border-radius:15px;padding:22px;min-height:250px;display:flex;flex-direction:column;border:1px solid var(--line);transition:.2s}
+.course:hover{transform:translateY(-5px);box-shadow:0 12px 28px #142d5918}
+.course-number{font-size:12px;font-weight:bold;letter-spacing:2px}
+.course h3{font-size:18px;margin:22px 0 8px;line-height:1.35;letter-spacing:-.3px}
+.course .cn{font-size:13px;font-weight:bold;color:var(--navy);margin:0 0 8px}
+.course p{font-size:12px;line-height:1.8;color:#687184;margin:0 0 16px}
+.course-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 14px}
+.course-links a{font-size:12px;font-weight:bold;color:var(--blue)}
+.course-links a:hover{color:var(--red)}
+.course-links a.secondary{color:#7a7f8c;font-weight:normal}
+.course-links a.secondary:hover{color:var(--teal)}
+.c1{border-top:5px solid var(--yellow)}.c2{border-top:5px solid var(--teal)}.c3{border-top:5px solid var(--purple)}
+.c1 .course-number{color:#c18b00}.c2 .course-number{color:var(--teal)}.c3 .course-number{color:#8060b4}
+.res-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;line-height:1.6}
+.res strong{display:block;color:var(--navy);font-size:13px}
+.res span{color:#7a7f8c;font-size:11px}
+.res a{color:var(--blue);font-weight:bold;white-space:nowrap}
+.res a:hover{color:var(--red)}
+.legacy{background:var(--navy);color:white;border-radius:16px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.legacy h3{margin:0 0 8px;font-size:19px}
+.legacy p{margin:0;color:#c8d7ee;font-size:12px;line-height:1.8}
+.legacy-links{display:flex;flex-wrap:wrap;gap:9px}
+.legacy-links a{background:#20477f;border-radius:8px;padding:9px 13px;font-size:12px;color:#dbe7fa}
+.legacy-links a:hover{background:var(--red);color:white}
+.footer{margin-top:55px;padding-top:18px;border-top:1px solid #ddd3c1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#85827a;font-size:10px}
+.mobile-menu{display:none;border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:7px;cursor:pointer}
+@media(max-width:1000px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{opacity:.55;right:2%}}
 @media(max-width:700px){
-  .sidebar{
-    transform:translateX(-100%);
-    transition:.25s;
-    width:270px;
-  }
+  .sidebar{transform:translateX(-100%);transition:.25s;width:270px}
   .sidebar.open{transform:translateX(0)}
   .main{margin-left:0;padding:20px 17px 45px}
   .mobile-menu{display:block}
+  .topbar>span{display:none}
   .hero{padding:38px 25px;min-height:300px}
-  .hero h1{font-size:43px}
+  .hero h1{font-size:38px}
   .hero-art{right:-65px;top:75%;opacity:.3}
-  .course-grid{grid-template-columns:1fr}
+  .course-grid,.res-list{grid-template-columns:1fr}
   .section-head{align-items:start;flex-direction:column}
-  .learning-box{padding:23px}
-  .footer{gap:15px;flex-direction:column}
+  .section-head span{text-align:left}
 }
 </style>
 </head>
 <body>
 <div class="layout">
-
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    ENTRY'S <span>KNOWLEDGE</span> HUB
-    <small>THINK · EXPLORE · CREATE</small>
-  </div>
-
+  <div class="brand">ENTRY'S <span>KNOWLEDGE</span> HUB<small>THINK · EXPLORE · CREATE</small></div>
   <div class="side-label">LEARNING SPACE</div>
   <a class="nav-link" href="../../../index.html">⌂ &nbsp; Main Website</a>
   <a class="nav-link active" href="../index.html">✳ &nbsp; English & Languages</a>
-
-  <div class="side-label">COURSE DIRECTORY</div>
+  <div class="side-label">KNOWLEDGE BASE</div>
   <a class="nav-link active" href="#overview">CET-6 Writing</a>
   <div class="subnav">
-    <a href="../../../六级作文-专题一.html">01 &nbsp; 专题一</a>
-    <a href="../../../六级作文-专题二.html">02 &nbsp; 专题二</a>
-    <a href="../../../六级作文-专题三.html">03 &nbsp; 专题三</a>
+    <a href="reader.html?doc=01-personal-growth-and-self-improvement.md">01 &nbsp; Personal Growth</a>
+    <a href="reader.html?doc=02-education-and-learning.md">02 &nbsp; Education & Learning</a>
+    <a href="reader.html?doc=03-technology-and-digital-society.md">03 &nbsp; Technology & Digital Society</a>
+    <a href="reader.html?doc=04-interpersonal-relationships-and-social-interaction.md">04 &nbsp; Interpersonal Relationships</a>
+    <a href="reader.html?doc=05-social-responsibility-and-moral-values.md">05 &nbsp; Social Responsibility</a>
+    <a href="reader.html?doc=06-environmental-protection-and-sustainable-development.md">06 &nbsp; Environmental Protection</a>
+    <a href="reader.html?doc=07-youth-development-and-social-phenomena.md">07 &nbsp; Youth Development</a>
+    <a href="reader.html?doc=08-culture-and-cultural-heritage.md">08 &nbsp; Culture & Heritage</a>
+    <a href="reader.html?doc=09-health-and-lifestyle.md">09 &nbsp; Health & Lifestyle</a>
   </div>
-
   <div class="side-label">ABOUT THIS SPACE</div>
   <a class="nav-link" href="#about">课程介绍</a>
-
-  <div class="side-note">
-    Language is not only a tool for communication, but also a way to understand the world.
-    <br><br>
-    学习语言，拓展思想的边界。
-  </div>
+  <a class="nav-link" href="#resources">真题与范文</a>
+  <div class="side-note">Language is not only a tool for communication, but also a way to understand the world.<br><br>学习语言，拓展思想的边界。</div>
 </aside>
 
 <main class="main">
   <div class="topbar">
     <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button>
-    <span>ENGLISH & LANGUAGES / CET-6</span>
-    <a href="../../../index.html">BACK TO HOME ↗</a>
+    <span>ENGLISH & LANGUAGES / CET-6 WRITING</span>
+    <a href="../index.html">BACK TO ENGLISH ↗</a>
   </div>
 
   <section class="hero" id="overview">
     <div class="hero-kicker">ENGLISH LEARNING · WRITING SERIES</div>
-    <h1>CET-6<br>WRITING.</h1>
-    <p>
-      Build a stronger command of English writing.
-      Explore writing principles, paragraph structures and practical strategies
-      through a systematic learning experience.
-    </p>
-    <div class="hero-art">
-      <div class="circle"></div>
-      <div class="square"></div>
-    </div>
+    <h1>CET-6 Writing<br>Knowledge Base.</h1>
+    <p>A structured, source-preserving library for College English Test Band 6 writing: nine thematic topics with core vocabulary, argument chains, model essays and real exam questions — all readable online.</p>
+    <div class="hero-art"><div class="circle"></div><div class="square"></div></div>
   </section>
 
-  <div class="section-head">
-    <h2>Writing Course</h2>
-    <span>COLLEGE ENGLISH TEST BAND 6</span>
+  <div class="section-head"><h2>About the Knowledge Base</h2><span>COLLEGE ENGLISH TEST BAND 6</span></div>
+  <div class="intro" id="about">
+    <p>欢迎来到 CET-6 Writing Knowledge Base。这里收录九个大学英语六级写作专题，覆盖个人成长、教育与学习、科技与数字社会、人际关系、社会责任、环境保护、青年发展、文化传承以及健康生活方式。</p>
+    <p>每个专题保留完整的 Markdown 原文，并提供网页在线阅读、目录导航与真题范文配套。专题内容按「专题定位 → 核心论证体系 → 素材库 → 论证方法 → 高频句型」组织，便于系统学习与长期查阅。</p>
+    <p>共收录 <strong>9 个专题主文件</strong> 与 <strong>6 份真题／范文配套文件</strong>，全部可在线阅读，亦可查看 Markdown 原文。</p>
   </div>
 
-  <div class="intro">
-    欢迎来到 CET-6 Writing 学习空间。本课程围绕大学英语六级写作展开，
-    通过专题讲解、真题案例、写作方法与互动练习，逐步建立清晰、准确、
-    有逻辑的英语表达能力。
-    <br>
-    目前已收录三个专题，后续课程将持续更新。
-  </div>
-
-  <div class="section-head">
-    <h2>Course Directory</h2>
-    <span>03 TOPICS AVAILABLE</span>
-  </div>
-
+  <div class="section-head"><h2>Nine Topics</h2><span>09 TOPICS · 15 MARKDOWN FILES</span></div>
   <div class="course-grid">
-    <article class="course c1">
-      <div class="course-number">TOPIC / 01</div>
-      <h3>专题一</h3>
-      <p>评分标准与基本要求。了解六级写作的评价维度，建立正确的写作认知。</p>
-      <a href="../../../六级作文-专题一.html">进入专题 <span>↗</span></a>
-    </article>
-
-    <article class="course c2">
-      <div class="course-number">TOPIC / 02</div>
-      <h3>专题二</h3>
-      <p>系统学习常见写作任务、文章结构与表达策略。</p>
-      <a href="../../../六级作文-专题二.html">进入专题 <span>↗</span></a>
-    </article>
-
-    <article class="course c3">
-      <div class="course-number">TOPIC / 03</div>
-      <h3>专题三</h3>
-      <p>深入学习段落组织、写作表达与文章展开方法。</p>
-      <a href="../../../六级作文-专题三.html">进入专题 <span>↗</span></a>
-    </article>
+    <article class="course c1"><div class="course-number">TOPIC / 01</div><h3>Personal Growth and Self-improvement</h3><div class="cn">个人成长与自我提升</div><p>核心词汇、五条万能逻辑链、高频表达与句型，建立成长类话题的知识网络。</p><div class="course-links"><a href="reader.html?doc=01-personal-growth-and-self-improvement.md">阅读专题 ↗</a><a class="secondary" href="reader.html?doc=01-personal-growth-exam-essays.md">真题配套</a></div></article>
+    <article class="course c2"><div class="course-number">TOPIC / 02</div><h3>Education and Learning</h3><div class="cn">教育与学习</div><p>教育价值、学习方法、终身学习与数字化教育，梳理教育类作文的论证路径。</p><div class="course-links"><a href="reader.html?doc=02-education-and-learning.md">阅读专题 ↗</a><a class="secondary" href="reader.html?doc=02-education-exam-essays.md">真题配套</a></div></article>
+    <article class="course c3"><div class="course-number">TOPIC / 03</div><h3>Technology and Digital Society</h3><div class="cn">科技与数字社会</div><p>数字素养、信息爆炸、人工智能与数字鸿沟，理解人与技术变化的关系。</p><div class="course-links"><a href="reader.html?doc=03-technology-and-digital-society.md">阅读专题 ↗</a><a class="secondary" href="reader.html?doc=03-technology-exam-essays.md">真题配套</a></div></article>
+    <article class="course c1"><div class="course-number">TOPIC / 04</div><h3>Interpersonal Relationships and Social Interaction</h3><div class="cn">人际关系与社会交往</div><p>沟通、信任、团队合作、现实社交与冲突解决，覆盖五条核心论证链。</p><div class="course-links"><a href="reader.html?doc=04-interpersonal-relationships-and-social-interaction.md">阅读专题 ↗</a><a class="secondary" href="reader.html?doc=04-interpersonal-exam-essays.md">真题配套</a></div></article>
+    <article class="course c2"><div class="course-number">TOPIC / 05</div><h3>Social Responsibility and Moral Values</h3><div class="cn">社会责任与道德价值</div><p>个人品德、助人为乐、社会责任与道德选择，提升论证的迁移能力。</p><div class="course-links"><a href="reader.html?doc=05-social-responsibility-and-moral-values.md">阅读专题 ↗</a><a class="secondary" href="reader.html?doc=05-social-responsibility-exam-essays.md">真题配套</a></div></article>
+    <article class="course c3"><div class="course-number">TOPIC / 06</div><h3>Environmental Protection and Sustainable Development</h3><div class="cn">环境保护与可持续发展</div><p>绿色生活、资源节约、生态保护与可持续发展，积累环保类写作素材。</p><div class="course-links"><a href="reader.html?doc=06-environmental-protection-and-sustainable-development.md">阅读专题 ↗</a><a class="secondary" href="reader.html?doc=06-environmental-protection-exam-essays.md">真题配套</a></div></article>
+    <article class="course c1"><div class="course-number">TOPIC / 07</div><h3>Youth Development and Social Phenomena</h3><div class="cn">青年发展与社会现象</div><p>青年成长、社会风气、群体行为与价值观念，掌握高频词汇与论证方法。</p><div class="course-links"><a href="reader.html?doc=07-youth-development-and-social-phenomena.md">阅读专题 ↗</a></div></article>
+    <article class="course c2"><div class="course-number">TOPIC / 08</div><h3>Culture and Cultural Heritage</h3><div class="cn">文化与文化传承</div><p>传统文化、文化遗产、文化认同与文化创新，构建文化传承类话题素材。</p><div class="course-links"><a href="reader.html?doc=08-culture-and-cultural-heritage.md">阅读专题 ↗</a></div></article>
+    <article class="course c3"><div class="course-number">TOPIC / 09</div><h3>Health and Lifestyle</h3><div class="cn">健康与生活方式</div><p>身体健康、心理健康、运动、饮食与睡眠，覆盖七个核心写作维度。</p><div class="course-links"><a href="reader.html?doc=09-health-and-lifestyle.md">阅读专题 ↗</a></div></article>
   </div>
 
-  <section class="learning-box" id="about">
-    <div>
-      <h3>Keep Learning. Keep Exploring.</h3>
-      <p>
-        This course is part of Entry's Knowledge Hub.<br>
-        More learning materials and original works will be added over time.
-      </p>
+  <div class="section-head" id="resources"><h2>Exam Questions & Model Essays</h2><span>06 COMPANION FILES</span></div>
+  <div class="res-list">
+    <div class="res"><div><strong>Topic 01 · 历年真题训练专题</strong><span>个人成长类真题分类汇总与范文</span></div><a href="reader.html?doc=01-personal-growth-exam-essays.md">阅读 ↗</a></div>
+    <div class="res"><div><strong>Topic 02 · 教育与学习类真题及范文</strong><span>十二组教育类真题与范文</span></div><a href="reader.html?doc=02-education-exam-essays.md">阅读 ↗</a></div>
+    <div class="res"><div><strong>Topic 03 · 科技与数字社会范文</strong><span>真题范围分类与参考范文</span></div><a href="reader.html?doc=03-technology-exam-essays.md">阅读 ↗</a></div>
+    <div class="res"><div><strong>Topic 04 · 人际关系真题与范文</strong><span>六道真题与高质量范文</span></div><a href="reader.html?doc=04-interpersonal-exam-essays.md">阅读 ↗</a></div>
+    <div class="res"><div><strong>Topic 05 · 社会责任真题及范文</strong><span>近六年相关真题及范文</span></div><a href="reader.html?doc=05-social-responsibility-exam-essays.md">阅读 ↗</a></div>
+    <div class="res"><div><strong>Topic 06 · 环境保护范文</strong><span>环保类六级真题与范文</span></div><a href="reader.html?doc=06-environmental-protection-exam-essays.md">阅读 ↗</a></div>
+  </div>
+
+  <div class="section-head"><h2>Original Course Pages</h2><span>PREVIOUSLY PUBLISHED</span></div>
+  <section class="legacy">
+    <div><h3>Earlier CET-6 Writing Course</h3><p>此前发布的三页课程内容已完整保留，可继续访问。</p></div>
+    <div class="legacy-links">
+      <a href="../../../六级作文-专题一.html">专题一 · 评分标准</a>
+      <a href="../../../六级作文-专题二.html">专题二 · 作文类型</a>
+      <a href="../../../六级作文-专题三.html">专题三 · 写作方法</a>
     </div>
-    <div class="learning-symbol">✳</div>
   </section>
 
   <footer class="footer">
