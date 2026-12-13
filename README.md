@@ -38,6 +38,17 @@ A structured, long-term knowledge base for College English Test Band 6 (CET-6) w
 | 05 | [05-social-responsibility-exam-essays.md](pages/english/cet6-writing/topics/05-social-responsibility-exam-essays.md) |
 | 06 | [06-environmental-protection-exam-essays.md](pages/english/cet6-writing/topics/06-environmental-protection-exam-essays.md) |
 
+### Real exam papers (PDF archive)
+
+| Session | Papers | Web entry |
+|---------|--------|-----------|
+| 2025-12 | CET-6 writing, sets 1–3 | [六级写作真题 PDF](pages/english/cet6-writing/exams/index.html) |
+| 2026-06 | 传统文化与文化自信 / 城市居民与自然 / 青年责任感 | [六级写作真题 PDF](pages/english/cet6-writing/exams/index.html) |
+
+- Web entry: https://liu-entry.github.io/pages/english/cet6-writing/exams/index.html
+- PDF files: `pages/english/cet6-writing/exams/pdfs/` (6 files, original content unchanged, ASCII filenames for stable URLs)
+- The archive page embeds each PDF for preview and provides direct download links; no external service is used.
+
 Earlier course pages (`六级作文-专题一.html`, `六级作文-专题二.html`, `六级作文-专题三.html`) are kept unchanged and remain linked from the knowledge base homepage.
 
 ### How to update
